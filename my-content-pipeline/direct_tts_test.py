@@ -2,6 +2,7 @@
 # pip install google-genai
 
 import base64
+import logging
 import mimetypes
 import os
 import re
@@ -137,12 +138,12 @@ def parse_audio_mime_type(mime_type: str) -> dict[str, int | None]:
                 rate = int(rate_str)
             except (ValueError, IndexError):
                 # Handle cases like "rate=" with no value or non-integer value
-                pass # Keep rate as default
+                logging.warning("Failed to parse rate from mime type: %s", param) # Keep rate as default
         elif param.startswith("audio/L"):
             try:
                 bits_per_sample = int(param.split("L", 1)[1])
             except (ValueError, IndexError):
-                pass # Keep bits_per_sample as default if conversion fails
+                logging.warning("Failed to parse bits per sample from mime type: %s", param) # Keep bits_per_sample as default if conversion fails
 
     return {"bits_per_sample": bits_per_sample, "rate": rate}
 
