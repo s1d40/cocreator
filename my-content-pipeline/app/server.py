@@ -53,9 +53,13 @@ app: FastAPI = get_fast_api_app(
     allow_origins=allow_origins,
     session_service_uri=session_service_uri,
 )
+from app.routers import analytics
+
 app.title = "my-content-pipeline"
 app.description = "API for interacting with the Agent my-content-pipeline"
 
+
+app.include_router(analytics.router)
 
 @app.post("/feedback")
 def collect_feedback(feedback: Feedback) -> dict[str, str]:
