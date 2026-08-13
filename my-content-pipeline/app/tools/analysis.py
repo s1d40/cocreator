@@ -1,7 +1,10 @@
+import logging
 import gensim
 from gensim.corpora import Dictionary
 from gensim.models import LdaModel
 from sklearn.feature_extraction.text import CountVectorizer
+
+logger = logging.getLogger(__name__)
 
 def analyze_themes(text: str, num_topics: int = 5, num_words: int = 5) -> str:
     """
@@ -32,4 +35,5 @@ def analyze_themes(text: str, num_topics: int = 5, num_words: int = 5) -> str:
 
         return str(topics)
     except Exception as e:
+        logger.exception("Error analyzing themes: %s", e)
         return f"Error analyzing themes: {e}"
