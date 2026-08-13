@@ -57,7 +57,6 @@ Do not include names of Companies, Products, or Services in the story.
     ):
         # Print the generated text
         response_text.append(chunk.text)
-        #print(chunk.text, end="")
 
     # Print the generated story
     story = "".join(response_text)
