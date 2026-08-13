@@ -67,10 +67,11 @@ def main():
 
 
 female = ["Zephyr", "Kore", "Leda", "Aoede", "Callirrhoe", "Despina", "Erinome", "Laomedeia", "Achernar", "Gacrux", "Pulcherrima", "Autonoe", "Vindemiatrix"]
+female_set = set(female)
 
 male = ['Puck', 'Charon', 'Fenrir', 'Orus', 'Enceladus', 'Iapetus', 'Umbriel', 'Algieba', 'Algenib', 'Rasalgethi', 'Alnilam', 'Schedar', 'Achird', 'Zubenelgenubi', 'Sadachbia', 'Sadaltager', 'Sulafar']
 for voice_name in voice_names:
-    if voice_name not in female:
+    if voice_name not in female_set:
         male.append(voice_name)
 print(male)
 
