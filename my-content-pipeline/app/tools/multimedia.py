@@ -1,5 +1,6 @@
 import logging
 import os
+import tempfile
 import uuid
 import random
 from typing import Any
@@ -123,25 +124,25 @@ async def create_video_from_assets(image_paths: list[str], audio_paths: list[str
     """
     logger.info("Creating synchronized video from assets.")
     try:
-        temp_dir = "/tmp/generated_videos"
-        os.makedirs(temp_dir, exist_ok=True)
-        video_filename = f"{uuid.uuid4()}.mp4"
-        video_path = os.path.join(temp_dir, video_filename)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            video_filename = f"{uuid.uuid4()}.mp4"
+            video_path = os.path.join(temp_dir, video_filename)
 
-        audio_clips = [AudioFileClip(path) for path in audio_paths]
-        final_audio = concatenate_audioclips(audio_clips)
+            audio_clips = [AudioFileClip(path) for path in audio_paths]
+            final_audio = concatenate_audioclips(audio_clips)
 
-        clips = []
-        for i, image_path in enumerate(image_paths):
-            duration = audio_clips[i].duration
-            clips.append(ImageClip(image_path, duration=duration))
+            clips = []
+            for i, image_path in enumerate(image_paths):
+                duration = audio_clips[i].duration
+                clips.append(ImageClip(image_path, duration=duration))
 
-        video = concatenate_videoclips(clips, method="compose")
-        video.audio = final_audio
-        video.write_videofile(video_path, fps=24)
+            video = concatenate_videoclips(clips, method="compose")
+            video.audio = final_audio
+            video.write_videofile(video_path, fps=24)
 
-        with open(video_path, "rb") as f:
-            video_bytes = f.read()
+            with open(video_path, "rb") as f:
+                video_bytes = f.read()
+
         video_url = await tool_context.save_artifact(f"video_{uuid.uuid4()}.mp4", Part.from_data(data=video_bytes, mime_type="video/mp4"))
         logger.info("Generated video: %s", video_url)
         return {"status": "success", "video_url": video_url}
