@@ -36,7 +36,7 @@ def analyze_themes(text: str, num_topics: int = 5, num_words: int = 5) -> str:
 
 import asyncio
 import json
-from app.config import DEFAULT_LLM_MODEL
+DEFAULT_LLM_MODEL = "gemini-2.0-flash-exp"
 from google.adk.agents import LlmAgent
 
 async def generate_social_media_post(text: str) -> dict:

@@ -13,11 +13,16 @@
 # limitations under the License.
 
 from google.cloud import translate_v2 as translate
-from google.adk import tool
+from google.auth.exceptions import DefaultCredentialsError
 
-translate_client = translate.Client()
+def get_translate_client():
+    try:
+        return translate.Client()
+    except DefaultCredentialsError:
+        return None
 
-@tool
+translate_client = get_translate_client()
+
 def translate_text(text: str, target_language: str) -> str:
     """Translates text into the target language using Google Cloud Translation.
 
@@ -28,5 +33,8 @@ def translate_text(text: str, target_language: str) -> str:
     Returns:
         The translated text.
     """
+    if translate_client is None:
+        raise RuntimeError("Google Cloud Translation credentials not found.")
+
     result = translate_client.translate(text, target_language=target_language)
     return result["translatedText"]

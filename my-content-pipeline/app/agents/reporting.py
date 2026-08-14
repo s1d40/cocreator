@@ -1,4 +1,4 @@
-from app.config import DEFAULT_LLM_MODEL
+DEFAULT_LLM_MODEL = "gemini-2.0-flash-exp"
 from google.adk.agents import LlmAgent
 from app.tools import read_session_artifacts
 from app.utils.typing import VideoAssetsResponse

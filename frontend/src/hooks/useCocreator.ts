@@ -93,7 +93,9 @@ export function useCocreator() {
         if (!response.ok) throw new Error('Failed to create session');
         const data = await response.json();
         sid = data.id;
-        localStorage.setItem('sessionId', sid);
+        if (sid) {
+          localStorage.setItem('sessionId', sid);
+        }
         toast({
           title: "New Session Created",
           description: `Session ID: ${sid}`,
@@ -136,6 +138,7 @@ export function useCocreator() {
           } else if (part.fileData) {
             addMessage({
               role: 'agent',
+              content: `[File Attachment: ${part.fileData.displayName || 'Attachment'}]`,
               fileUri: part.fileData.fileUri,
               mimeType: part.fileData.mimeType,
               displayName: part.fileData.displayName || 'Attachment',

@@ -5,7 +5,7 @@ import random
 from typing import Any
 
 from google.cloud import texttospeech
-from google.adk.tools import ToolContext
+from google.adk.tools.tool_context import ToolContext
 from vertexai.generative_models import Part
 from vertexai.vision_models import ImageGenerationModel
 from moviepy import ImageClip, concatenate_videoclips, AudioFileClip, concatenate_audioclips
@@ -16,12 +16,22 @@ logger = logging.getLogger(__name__)
 female_voices = ["en-US-Wavenet-F", "en-US-Wavenet-H", "en-US-Neural2-C", "en-GB-Neural2-F"]
 male_voices = ['en-US-Wavenet-D', 'en-US-Wavenet-J', 'en-US-Neural2-I', 'en-GB-Neural2-D']
 
-image_model = ImageGenerationModel.from_pretrained("imagen-3.0-fast-generate-001")
+def get_image_model():
+    try:
+        return ImageGenerationModel.from_pretrained("imagen-3.0-fast-generate-001")
+    except Exception as e:
+        logger.error(f"Failed to initialize image model: {e}")
+        return None
+
+image_model = get_image_model()
 
 async def generate_image(prompt: str, tool_context: ToolContext) -> dict[str, Any]:
     """
     Generates an image based on the given prompt.
     """
+    if image_model is None:
+        return {"status": "error", "message": "Image generation model is not available."}
+
     logger.info("Generating image for prompt: %s", prompt)
     images = image_model.generate_images(
         prompt=prompt,
