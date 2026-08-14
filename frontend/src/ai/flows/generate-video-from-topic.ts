@@ -100,7 +100,8 @@ const generateVideoFromTopicFlow = ai.defineFlow(
 
     // Wait until the operation completes. Note that this may take some time, maybe even up to a minute. Design the UI accordingly.
     let currentOperation = operation;
-    while (!currentOperation.done) {\n      currentOperation = await ai.checkOperation(currentOperation);
+    while (!currentOperation.done) {
+      currentOperation = await ai.checkOperation(currentOperation);
       // Sleep for 5 seconds before checking again.
       await new Promise((resolve) => setTimeout(resolve, 5000));
     }

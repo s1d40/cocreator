@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from app.config import DEFAULT_LLM_MODEL
+DEFAULT_LLM_MODEL = "gemini-2.0-flash-exp"
 from google.adk.agents import LlmAgent
 from .pipelines import content_creation_pipeline
 from app.tools.sessions import set_video_count

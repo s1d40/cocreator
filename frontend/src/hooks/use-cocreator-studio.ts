@@ -27,7 +27,9 @@ export function useCocreatorStudio() {
         }
         const data = await response.json();
         sid = data.id;
-        localStorage.setItem('sessionId', sid);
+        if (sid) {
+          localStorage.setItem('sessionId', sid);
+        }
       } catch (error) {
         console.error('Error creating session:', error);
         return;

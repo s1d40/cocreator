@@ -2,7 +2,11 @@ import { useState, useCallback } from 'react';
 
 type Message = {
   role: 'user' | 'agent';
-  text: string;
+  text?: string;
+  content?: string;
+  fileUri?: string;
+  mimeType?: string;
+  displayName?: string;
   status?: 'pending' | 'sent';
 };
 
